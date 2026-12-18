@@ -14,13 +14,11 @@ contract RiggedRoll is Ownable {
     error NotWinningRoll(uint256 roll);
     error InsufficientBalance(uint256 requested, uint256 available);
 
-
     //////////////////////
     /// State Variables //
     //////////////////////
 
     DiceGame public diceGame;
-    
 
     ///////////////////
     /// Constructor ///
@@ -35,7 +33,7 @@ contract RiggedRoll is Ownable {
     ///////////////////
 
     // Functions go here...
-    receive() external payable {}
+    receive() external payable { }
 
     function riggedRoll() external {
         uint256 required = 0.002 ether;
@@ -50,13 +48,13 @@ contract RiggedRoll is Ownable {
         // Only roll when we know we’ll win (matches the provided tests)
         if (roll > 5) revert NotWinningRoll(roll);
 
-        diceGame.rollTheDice{value: required}();
+        diceGame.rollTheDice{ value: required }();
     }
 
     function withdraw(address _addr, uint256 _amount) external onlyOwner {
         uint256 available = address(this).balance;
         if (_amount > available) revert InsufficientBalance(_amount, available);
-        (bool success, ) = payable(_addr).call{value: _amount}("");
+        (bool success,) = payable(_addr).call{ value: _amount }("");
         require(success, "Withdraw failed");
     }
 }
