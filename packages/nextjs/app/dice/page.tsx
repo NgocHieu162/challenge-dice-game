@@ -30,7 +30,7 @@ const DiceGame: NextPage = () => {
     address: riggedRollContract?.address,
   });
   const { data: prize } = useScaffoldReadContract({ contractName: "DiceGame", functionName: "prize" });
-
+  // eslint-disable-next-line @typescript-eslint/no-deprecated
   const { data: rollsHistoryData, isLoading: rollsHistoryLoading } = useScaffoldEventHistory({
     contractName: "DiceGame",
     eventName: "Roll",
@@ -54,7 +54,7 @@ const DiceGame: NextPage = () => {
       );
     }
   }, [rolls, rollsHistoryData, rollsHistoryLoading]);
-
+  // eslint-disable-next-line @typescript-eslint/no-deprecated
   const { data: winnerHistoryData, isLoading: winnerHistoryLoading } = useScaffoldEventHistory({
     contractName: "DiceGame",
     eventName: "Winner",
