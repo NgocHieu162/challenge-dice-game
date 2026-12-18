@@ -11,10 +11,10 @@ contract DeployDiceGame is ScaffoldETHDeploy {
         console.logString(string.concat("DiceGame deployed at: ", vm.toString(address(diceGame))));
 
         // Uncomment to deploy RiggedRoll contract
-        // RiggedRoll riggedRoll = new RiggedRoll(payable(address(diceGame)));
-        // console.logString(string.concat("RiggedRoll deployed at: ", vm.toString(address(riggedRoll))));
+        RiggedRoll riggedRoll = new RiggedRoll(payable(address(diceGame)));
+        console.logString(string.concat("RiggedRoll deployed at: ", vm.toString(address(riggedRoll))));
 
         // Please replace the text "Your Address" with your own address.
-        // riggedRoll.transferOwnership(Your Address);
+        riggedRoll.transferOwnership(0x4a23c8a5d6eD232e69fE6e36e1Af89B52ED9349d);
     }
 }
